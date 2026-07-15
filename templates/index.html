@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Tic&nbsp;Tac&nbsp;Toe &mdash; Minimax AI</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- Ambient animated circuit-grid backdrop (purely decorative, sits behind everything) -->
+<div class="circuit-backdrop" aria-hidden="true">
+  <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id="gridPattern" width="46" height="46" patternUnits="userSpaceOnUse">
+        <path d="M 46 0 L 0 0 0 46" fill="none" stroke="rgba(255,255,255,0.035)" stroke-width="1"/>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#gridPattern)"/>
+  </svg>
+  <div class="glow-orb glow-orb--cyan"></div>
+  <div class="glow-orb glow-orb--magenta"></div>
+</div>
+
+<main class="app-shell">
+
+  <!-- ============ HEADER ============ -->
+  <header class="app-header">
+    <h1 class="app-title">TIC<span class="app-title__accent">TAC</span>TOE</h1>
+    <p class="app-subtitle">Minimax&nbsp;&middot;&nbsp;Alpha&#8209;Beta&nbsp;Pruning&nbsp;&middot;&nbsp;Unbeatable AI</p>
+  </header>
+
+  <!-- ============ MODE / SETTINGS PANEL ============ -->
+  <section class="glass-panel control-panel">
+
+    <div class="control-row">
+      <span class="control-label">Game&nbsp;Mode</span>
+      <div class="segmented" id="modeSegmented" role="group" aria-label="Game mode">
+        <button type="button" class="seg-btn is-active" data-mode="pvp">Player vs Player</button>
+        <button type="button" class="seg-btn" data-mode="pvc">Player vs Computer</button>
+      </div>
+    </div>
+
+    <div class="control-row pvc-only" id="pvcSymbolRow">
+      <span class="control-label">Your&nbsp;Symbol</span>
+      <div class="segmented segmented--compact" id="symbolSegmented" role="group" aria-label="Choose your symbol">
+        <button type="button" class="seg-btn is-active" data-symbol="x">✕ &nbsp;X</button>
+        <button type="button" class="seg-btn" data-symbol="o">◯ &nbsp;O</button>
+      </div>
+    </div>
+
+    <div class="control-row pvc-only" id="pvcFirstRow">
+      <span class="control-label">First&nbsp;Move</span>
+      <div class="segmented segmented--compact" id="firstSegmented" role="group" aria-label="Who moves first">
+        <button type="button" class="seg-btn is-active" data-first="human">You</button>
+        <button type="button" class="seg-btn" data-first="ai">Computer</button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ============ SCOREBOARD ============ -->
+  <section class="scoreboard" aria-label="Scoreboard">
+    <div class="score-card score-card--x">
+      <span class="score-card__label">X&nbsp;Wins</span>
+      <span class="score-card__value" id="scoreX">0</span>
+    </div>
+    <div class="score-card score-card--tie">
+      <span class="score-card__label">Ties</span>
+      <span class="score-card__value" id="scoreTie">0</span>
+    </div>
+    <div class="score-card score-card--o">
+      <span class="score-card__label">O&nbsp;Wins</span>
+      <span class="score-card__value" id="scoreO">0</span>
+    </div>
+  </section>
+
+  <!-- ============ TURN INDICATOR ============ -->
+  <section class="turn-indicator glass-panel" id="turnIndicator">
+    <span class="turn-indicator__dot" id="turnDot"></span>
+    <span class="turn-indicator__text" id="turnText">X&rsquo;s Turn</span>
+  </section>
+
+  <!-- ============ BOARD ============ -->
+  <section class="board-stage glass-panel">
+    <div class="board" id="board" role="grid" aria-label="Tic Tac Toe board">
+      <!-- 9 cells injected by script.js -->
+    </div>
+
+    <!-- Overlay for the winning-line stroke, drawn dynamically over the board -->
+    <svg class="win-line-overlay" id="winLineOverlay" viewBox="0 0 300 300" aria-hidden="true">
+      <line id="winLinePath" x1="0" y1="0" x2="0" y2="0" />
+    </svg>
+
+    <!-- Result overlay: WIN / TIE banner with confetti-ish burst -->
+    <div class="result-overlay" id="resultOverlay">
+      <div class="result-card" id="resultCard">
+        <span class="result-card__icon" id="resultIcon">🏆</span>
+        <span class="result-card__text" id="resultText">X Wins!</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ACTIONS ============ -->
+  <section class="action-row">
+    <button type="button" class="action-btn action-btn--primary" id="resetGameBtn">
+      <span class="action-btn__icon">↻</span> New Game
+    </button>
+    <button type="button" class="action-btn action-btn--ghost" id="resetScoreBtn">
+      <span class="action-btn__icon">⨯</span> Reset Scoreboard
+    </button>
+  </section>
+
+  <footer class="app-footer">
+    Flask&nbsp;backend&nbsp;&middot;&nbsp;Minimax&nbsp;+&nbsp;Alpha&#8209;Beta&nbsp;Pruning&nbsp;&middot;&nbsp;The AI never loses.
+  </footer>
+
+</main>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
