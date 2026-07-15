@@ -87,6 +87,10 @@ def ai_move():
     return jsonify({'row': row, 'col': col})
 
 
-if __name__ == '__main__':
-    # debug=True is convenient for local development; turn off in production.
-    app.run(debug=True)
+import os
+
+if __name__ == "__main__":
+    app.run(
+        host="0.0.0.0",
+        port=int(os.environ.get("PORT", 5000))
+    )
